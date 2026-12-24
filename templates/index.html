@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>File Tampering Detector</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TITLE -->
+
+    <h1>🔐 File Tampering Detector</h1>
+
+    <p class="subtitle">
+        Blockchain-Based File Authenticity Verification
+    </p>
+
+
+    <!-- REGISTER ORIGINAL FILE -->
+
+    <div class="card">
+
+        <h2>📄 Register Original File</h2>
+
+        <p>
+            Upload an original file to create its digital fingerprint.
+        </p>
+
+        <form
+            action="/register"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <label for="register-file">
+                Select Original File
+            </label>
+
+            <input
+                type="file"
+                id="register-file"
+                name="file"
+                required
+            >
+
+            <button type="submit">
+                Register File
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- REGISTRATION RESULT -->
+
+    {% if register_success %}
+
+    <div class="success">
+
+        <h3>✅ File Registered Successfully</h3>
+
+        <p>
+            <strong>File ID:</strong>
+            {{ file_id }}
+        </p>
+
+        <p>
+            <strong>SHA-256 Hash:</strong>
+        </p>
+
+        <div class="hash">
+            {{ file_hash }}
+        </div>
+
+        <p>
+            <strong>Blockchain Block:</strong>
+            {{ block_index }}
+        </p>
+
+        <p>
+            ⚠️ Save the File ID for future verification.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- VERIFY FILE -->
+
+    <div class="card">
+
+        <h2>🔍 Verify File</h2>
+
+        <p>
+            Upload the file again and check whether it was modified.
+        </p>
+
+        <form
+            action="/verify"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <label for="file-id">
+                Enter File ID
+            </label>
+
+            <input
+                type="text"
+                id="file-id"
+                name="file_id"
+                placeholder="Enter File ID"
+                required
+            >
+
+            <label for="verify-file">
+                Select File to Verify
+            </label>
+
+            <input
+                type="file"
+                id="verify-file"
+                name="file"
+                required
+            >
+
+            <button type="submit">
+                Verify File
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- VERIFICATION RESULT -->
+
+    {% if verification %}
+
+    <div class="result">
+
+        {% if result == "AUTHENTIC" %}
+
+            <h2 class="authentic">
+                ✅ FILE IS AUTHENTIC
+            </h2>
+
+            <p>
+                The uploaded file matches the blockchain record.
+            </p>
+
+        {% else %}
+
+            <h2 class="tampered">
+                ❌ TAMPERING DETECTED
+            </h2>
+
+            <p>
+                The uploaded file does not match the original.
+            </p>
+
+        {% endif %}
+
+
+        <p>
+            <strong>Original Hash:</strong>
+        </p>
+
+        <div class="hash">
+            {{ original_hash }}
+        </div>
+
+
+        <p>
+            <strong>Uploaded File Hash:</strong>
+        </p>
+
+        <div class="hash">
+            {{ new_hash }}
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ERROR -->
+
+    {% if error %}
+
+    <div class="error" role="alert">
+        ❌ {{ error }}
+    </div>
+
+    {% endif %}
+
+
+    <!-- BLOCKCHAIN -->
+
+    <div class="card">
+
+        <h2>🔗 Blockchain</h2>
+
+        <p>
+            View the stored blockchain records.
+        </p>
+
+        <a href="/blockchain" class="button">
+            View Blockchain
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

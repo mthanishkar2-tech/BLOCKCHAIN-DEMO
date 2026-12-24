@@ -1,0 +1,27 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.class
+venv/
+.venv/
+env/
+.env
+*.log
+
+# Audio / Large Media / Models
+*.wav
+*.mp3
+*.mpeg
+*.mp4
+*.pt
+*.pth
+*.onnx
+*.bin
+*.gguf
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
